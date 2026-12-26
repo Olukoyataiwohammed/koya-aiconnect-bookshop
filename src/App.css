@@ -1,0 +1,31 @@
+#root {
+  width: 100%;
+  max-width: none;
+  padding: 0;
+}
+
+.shop {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 48px 24px;
+  color: #24332c;
+}
+
+.catalog {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 32px;
+}
+
+.book {
+  background: #f3f5ed;
+  border: 1px solid #d7dfd1;
+  border-radius: 16px;
+  padding: 24px;
+}
+
+.book span {
+  font-size: 0.85rem;
+  color: #526b55;
+}
