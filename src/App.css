@@ -1,14 +1,14 @@
-#root {
-  width: 100%;
-  max-width: none;
-  padding: 0;
-}
-
 .shop {
+  width: 100%;
   max-width: 1000px;
   margin: 0 auto;
   padding: 48px 24px;
   color: #24332c;
+}
+
+.shop > h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
 }
 
 .catalog {
@@ -28,4 +28,19 @@
 .book span {
   font-size: 0.85rem;
   color: #526b55;
+}
+
+.book h2 {
+  font-size: 24px;
+  margin: 12px 0 8px;
+}
+
+@media (max-width: 600px) {
+  .shop {
+    padding: 24px 16px;
+  }
+
+  .catalog {
+    grid-template-columns: 1fr;
+  }
 }

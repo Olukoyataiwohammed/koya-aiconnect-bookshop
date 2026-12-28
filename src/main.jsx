@@ -6,6 +6,8 @@ import "@tensorpass/aiconnect-react/styles.css";
 import "./index.css";
 import App from "./App.jsx";
 
+console.log("Site key loaded:", Boolean(import.meta.env.VITE_TENSORPASS_SITE_KEY));
+
 const client = new AiConnect({
   siteKey: import.meta.env.VITE_TENSORPASS_SITE_KEY,
 });

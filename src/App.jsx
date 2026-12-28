@@ -1,46 +1,69 @@
-import { AiChatPopup } from "@tensorpass/aiconnect-react";
+
+import { AiChatInline } from "@tensorpass/aiconnect-react";
 import "./App.css";
 
 const books = [
-  { title: "Things Fall Apart", author: "Chinua Achebe", genre: "Fiction" },
-  { title: "Atomic Habits", author: "James Clear", genre: "Self-help" },
-  { title: "The Alchemist", author: "Paulo Coelho", genre: "Adventure" },
+  {
+    title: "Things Fall Apart",
+    author: "Chinua Achebe",
+    genre: "Fiction",
+  },
+  {
+    title: "Atomic Habits",
+    author: "James Clear",
+    genre: "Self-help",
+  },
+  {
+    title: "The Alchemist",
+    author: "Paulo Coelho",
+    genre: "Adventure",
+  },
 ];
 
 const SYSTEM = `
-You are a helpful bookshop assistant.
-Recommend books based on the visitor's interests.
-Our current catalog:
-${books.map((book) =>
-  `${book.title} by ${book.author} (${book.genre})`
+You are the official AI assistant for AI Connect Bookshop.
+
+Your job is to recommend and discuss ONLY books available
+in our current catalog.
+
+AVAILABLE BOOKS:
+${books.map(
+  (book, index) =>
+    `${index + 1}. ${book.title} by ${book.author} - ${book.genre}`
 ).join("\n")}
-Only recommend books from this catalog.
+
+STRICT RULES:
+- Never recommend books outside this catalog.
+- Never invent book titles or authors.
+- If a customer asks for an unavailable book, politely explain
+  that it is not currently available.
+- Recommend the closest available alternative.
+- Explain why each recommended book matches the customer's interests.
+- Be friendly, professional and concise.
 `;
 
 export default function App() {
   return (
     <main className="shop">
       <h1>AI Connect Bookshop</h1>
-      <p>Browse our collection of books.</p>
+      <p>Welcome to our bookshop.</p>
 
-      <section className="catalog">
-        {books.map((book) => (
-          <article className="book" key={book.title}>
-            <span>{book.genre}</span>
-            <h2>{book.title}</h2>
-            <p>By {book.author}</p>
-          </article>
-        ))}
+      <section style={{ marginTop: "40px" }}>
+        <h2>Meet our AI Book Assistant</h2>
+
+        <AiChatInline
+          system={SYSTEM}
+          title="Bookshop Assistant"
+          intro="Hello! Welcome to our bookshop. What kind of book are you looking for?"
+          suggestions={[
+            "Recommend a book for me",
+            "Suggest a good adventure book",
+            "I want to build better habits",
+            "Tell me about Things Fall Apart",
+          ]}
+          credit
+        />
       </section>
-
-      <AiChatPopup
-        system={SYSTEM}
-        suggestions={[
-          "Which book should I read to build better habits?",
-          "Recommend an adventure book.",
-        ]}
-        credit
-      />
     </main>
   );
 }
